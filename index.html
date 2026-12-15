@@ -326,7 +326,7 @@ function onScroll(){ticking=false;const h=innerHeight,y=scrollY,dy=y-lastY;lastY
     if(i===3){onS3=r.top<h&&r.bottom>0;if(r.top<h*.6)deckIntro()}
     if(!still&&i>0){const p=Math.max(-1,Math.min(1,(r.top)/h));const q=Math.max(0,p);
       inn[i].style.transform=q>0.001?`perspective(1400px) translate3d(0,${(q*70).toFixed(1)}px,0) rotateX(${(q*9).toFixed(2)}deg)`:''}});
-  if(k!==cur){cur=k;tbtn.forEach((b,j)=>b.classList.toggle('on',j===k));if(history.replaceState)history.replaceState(null,'','#'+names[k][0])}
+  if(k!==cur){cur=k;tbtn.forEach((b,j)=>b.classList.toggle('on',j===k));try{history.replaceState(null,'','#'+names[k][0])}catch(_){}}
   const max=document.documentElement.scrollHeight-h;$('#bar').style.width=(max>0?y/max*100:0)+'%';
   if(P.length&&onS0&&!drag){for(let i=2;i<=N;i++)P[i].py+=dy*.035*i/N}
 }
